@@ -2,6 +2,7 @@ import express from "express";
 import bodyParser from "body-parser";
 import env from "dotenv";
 import mongoose from "mongoose";
+import Movie from "./models/movie.model.js";
 const app = express();
 
 env.config();
@@ -19,7 +20,7 @@ app.listen(process.env.PORT, async () => {
   console.log(`server started on port ${process.env.PORT}`);
   try {
     await mongoose.connect(process.env.DB_URL);
-    console.log("mongoDB connected succesfully!");
+      console.log("mongoDB connected succesfully!");
   } catch (err) {
     console.log(`Error: ${err}`);
   }
